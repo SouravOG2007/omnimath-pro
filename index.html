@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#1a1c1e" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#fdfcff" media="(prefers-color-scheme: light)">
+  <title>OmniMath Pro</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      margin: 0;
+      min-height: 100vh;
+      width: 100vw;
+      overflow-x: hidden;
+      transition: background-color 0.3s ease;
+    }
+    .mono {
+      font-family: 'JetBrains Mono', monospace;
+    }
+    
+    /* Material You Theme Surface Colors */
+    :root {
+      --md-surface: #fdfcff;
+      --md-surface-variant: #e1e2ec;
+      --md-primary: #6366f1;
+    }
+    
+    .light-mode {
+      --md-surface: #fdfcff;
+      --md-surface-variant: #f1f0f4;
+      --md-surface-container: #edeef4;
+    }
+    
+    body:not(.light-mode) {
+      --md-surface: #1a1c1e;
+      --md-surface-variant: #44474e;
+      --md-surface-container: #1e1f22;
+    }
+
+    body {
+      background-color: var(--md-surface);
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: var(--md-surface-variant);
+      border-radius: 100px;
+      border: 2px solid var(--md-surface);
+    }
+
+    .scrollbar-hide::-webkit-scrollbar {
+      display: none;
+    }
+
+    .scrollbar-hide {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+<script type="importmap">
+{
+  "imports": {
+    "recharts": "https://esm.sh/recharts@^3.6.0",
+    "@google/genai": "https://esm.sh/@google/genai@^1.35.0",
+    "lucide-react": "https://esm.sh/lucide-react@^0.562.0",
+    "react/": "https://esm.sh/react@^19.2.3/",
+    "react": "https://esm.sh/react@^19.2.3",
+    "react-dom/": "https://esm.sh/react-dom@^19.2.3/"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+<body class="bg-surface">
+  <div id="root"></div>
+<script type="module" src="/index.tsx"></script>
+</body>
+</html>
